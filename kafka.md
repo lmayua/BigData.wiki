@@ -40,3 +40,23 @@
     API:
     KafkaProducer<K, V>.send(new ProducerRecord<K, V>(${topicName}, ${Integer_partitionNo}, ${long_timestamp}, ${Object_key}, ${Object_value}), org.apache.kafka.clients.producer.Callback<I>)
 
+## Consumer：
+    API:
+    comsumer = new org.apache.kafka.clients.consumer.KafkaConsumer<String, String>(java.util.Properties)
+    consumer.subscribe(${List<String>_topicNames)) // 消息订阅（0.9版本引入）
+    while (true){
+    org.apache.kafka.clients.consumer.ConsumerRecords.ConsumerRecords<String, String> records = consumer.poll(${long_timeout}) // 阻塞方式
+    for (ConsumerRecord<String, String> record : records) {
+        record.topic()
+        record.key()
+        record.value()
+        record.checksum()
+        record.offset()
+        record.partition()
+        record.serializedKeySize()
+        record.serializedValueSize()
+        record.timestamp()
+    }
+    // consumer.commitSync();// 同步方式提交，阻塞直至成功或者异常 
+                             // 只支持kafka存储的offset方式，其他外部存储维护offset则不适合该API
+    }
