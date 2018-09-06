@@ -1,7 +1,5 @@
 # 0.8.1> 
 ## producer:
-sync、async，通过producer.type配置，默认sync
-
     API: 
     new kafka.javaapi.producer.Producer.Producer<K, V>(java.util.Properties).send(new KeyedMessage<K, V>(${String_topicName}, ${String_key}, ${String_message}))
 
