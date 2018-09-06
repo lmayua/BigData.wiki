@@ -1,4 +1,4 @@
-# 0.8.1> 
+# 0.8.1
 ## Producer:
     API: 
     new kafka.javaapi.producer.Producer.Producer<K, V>(java.util.Properties).send(new KeyedMessage<K, V>(${String_topicName}, ${String_key}, ${String_message}))
@@ -39,7 +39,43 @@
 ## Producer:
     API:
     KafkaProducer<K, V>.send(new ProducerRecord<K, V>(${topicName}, ${Integer_partitionNo}, ${long_timestamp}, ${Object_key}, ${Object_value}), org.apache.kafka.clients.producer.Callback<I>)
+    ${Integer_partitionNo}: 分区号，如果使用默认分区器或者自定义分区器，则为null
+    ${long_timestamp}: 数据时间戳，使得Consumer可以通过除了offset方式获取历史信息
+
+自定义分区器类通过配置partitioner.class设置，继承org.apache.kafka.clients.producer.Partitioner，重写 public int partition(String topic, Object key, byte[] keyBytes, Object value, byte[] valueBytes, Cluster cluster);
     
+    默认分区器org.apache.kafka.clients.producer.internals.DefaultPartitioner
+    
+    public int partition(String topic, Object key, byte[] keyBytes, Object value, byte[] valueBytes, Cluster cluster) {
+    	List<PartitionInfo> partitions = cluster.partitionsForTopic(topic); // 获取该topic的分区
+    	int numPartitions = partitions.size();
+    	if (keyBytes == null) {
+    		int nextValue = nextValue(topic);// 使消息均匀分布在不同partition下
+    		List<PartitionInfo> availablePartitions = cluster.availablePartitionsForTopic(topic);
+    		if (availablePartitions.size() > 0) {
+    			int part = Utils.toPositive(nextValue) % availablePartitions.size();
+    			return availablePartitions.get(part).partition();
+    		} else {
+    			// no partitions are available, give a non-available partition
+    			return Utils.toPositive(nextValue) % numPartitions;
+    		}
+    	} else {
+    		// hash the keyBytes to choose a partition
+    		return Utils.toPositive(Utils.murmur2(keyBytes)) % numPartitions;
+    	}
+    }
+    
+    private int nextValue(String topic) {
+    	AtomicInteger counter = topicCounterMap.get(topic);
+    	if (null == counter) {
+    		counter = new AtomicInteger(new Random().nextInt());
+    		AtomicInteger currentCounter = topicCounterMap.putIfAbsent(topic, counter);
+    		if (currentCounter != null) {
+    			counter = currentCounter;
+    		}
+    	}
+    	return counter.getAndIncrement();
+    }
 
 ## Consumer：
     API:
