@@ -36,6 +36,11 @@
 ***
 
 # 0.10
+  新特性：Message中加入Timestamp，如果没有被用户声明，该字段会被自动设为被发送的时间；
+  其他：机架感知，SASL增强等
+
+***
+
 ## Producer:
     API:
     KafkaProducer<K, V>.send(new ProducerRecord<K, V>(${topicName}, ${Integer_partitionNo}, ${long_timestamp}, ${Object_key}, ${Object_value}), org.apache.kafka.clients.producer.Callback<I>)
@@ -97,3 +102,9 @@
     // consumer.commitSync();// 同步方式提交，阻塞直至成功或者异常 
                              // 只支持kafka存储的offset方式，其他外部存储维护offset则不适合该API
     }
+
+***
+# 0.11
+  新特性：支持EOS（exactly-once semantics）[Kafka 0.11.0.0 是如何实现 Exactly-once 语义的](https://blog.csdn.net/zhangjun5965/article/details/78218169)；
+  
+  其他：...
