@@ -14,10 +14,14 @@
 
     select * from ${tableName} tablesample(bucket ${bucketsNo} out of ${bucketsNums} on id);  -- 查询时，使用关键字'tablesample'指定bucket查询
 
-  
-&nbsp;&nbsp;如果通过数据文件LOAD到分桶表中，会存在额外的MR负担；  
-&nbsp;&nbsp;bucket一经分配数量确定，不能动态增长；  
-&nbsp;&nbsp;实际生产中分桶策略使用频率较低，一般partition，更常见的还是使用数据分区  
+优点 & 场景：  
+&nbsp;&nbsp;&nbsp;&nbsp;1、方便抽样；常用于数据抽样  
+&nbsp;&nbsp;&nbsp;&nbsp;2、提高join查询效率；适用于全量数据，非基于partiton增量数据  
+
+缺点：  
+&nbsp;&nbsp;&nbsp;&nbsp;如果通过数据文件LOAD到分桶表中，会存在额外的MR负担；  
+&nbsp;&nbsp;&nbsp;&nbsp;bucket一经分配数量确定，不能动态增长；  
+&nbsp;&nbsp;&nbsp;&nbsp;实际生产中分桶策略使用频率较低，一般partition，更常见的还是使用数据分区  
 
 ***
 ## 存储文件格式
@@ -70,13 +74,13 @@
 
 ***
 ## HQL执行顺序
-join on && where执行顺序
-区别：
-&nbsp;&nbsp;on是对中间结果进行筛选，where是对最终结果筛选  
+join on && where执行顺序  
+区别：  
+&nbsp;&nbsp;&nbsp;&nbsp;on是对中间结果进行筛选，where是对最终结果筛选  
 执行顺序：  
-&nbsp;&nbsp;先进行on的过滤, 而后才进行join  
-&nbsp;&nbsp;如果是inner join, 放on和放where产生的结果一样;  
-&nbsp;&nbsp;如果有outer join (left or right), 就有区别了, 因为on生效在先, 已经提前过滤了一部分数据, 而where生效在后  
+&nbsp;&nbsp;&nbsp;&nbsp;先进行on的过滤, 而后才进行join  
+&nbsp;&nbsp;&nbsp;&nbsp;如果是inner join, 放on和放where产生的结果一样;  
+&nbsp;&nbsp;&nbsp;&nbsp;如果有outer join (left or right), 就有区别了, 因为on生效在先, 已经提前过滤了一部分数据, 而where生效在后  
 
 SQL语句执行顺序：  
     from … where … group by … having … select … order by …   
