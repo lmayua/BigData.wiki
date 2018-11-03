@@ -1,3 +1,7 @@
+[windows安装hadoop-2.7.6](https://blog.csdn.net/taogumo/article/details/80693292)
+[windows安装mysql-8.0](https://www.cnblogs.com/tangyb/p/8971658.html)
+[windows安装hive-2.1.1](https://www.2cto.com/net/201805/742855.html)
+
 HDFS:
 NameNode:接受客户端请求，管理DataNode映射，通过HeartBeat监控DataNode健康状态；1个
 SencondaryNameNode：冷备份方式，同时分担NameNode工作；1个
