@@ -78,6 +78,7 @@ DDL && DCL
     insert into|overwrite table ${tableName} [partition (${partitionKey1}=${partitionValue2}, ...)] select ... from ...              -- insert方式
     create table ${tableName} as ${select_segment}                                                                                   -- copy方式
     
+    truncate table ${tableName};                            -- 删除数据
     drop table [if exists] ${tableName};                    -- 删除表
     
     alter table ${tableName} rename to ${newTableName};
