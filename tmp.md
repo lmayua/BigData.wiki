@@ -82,3 +82,6 @@ Map<key,value>，key = topic + '-' + partition，value=offset
 当调用关闭consumer线程是，把上面的Map的offset数据记录到文件中（分布式集群可能要记录到Redis中）；
 下一次启动consumer，需要读取上一次的offset信息，方法是以当前的topic+partition为key，以上次的Map中去寻找offset，然后使用consumer.seek()方法指定到上次的offset位置。
 
+***
+[spark jar包冲突](https://www.jianshu.com/p/0fe48bc43a8c)
+
