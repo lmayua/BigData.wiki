@@ -14,3 +14,7 @@
 &nbsp;&nbsp;	不同阶段fail over的recovery举措:    
 &nbsp;&nbsp;	(1)在pre-commit前fail over, 系统恢复到最近的checkponit    
 &nbsp;&nbsp;	(2)在pre-commit后,commit前fail over,系统恢复到刚完成pre-commit时的状态    
+
+
+***
+[Flink源码解读](https://www.cnblogs.com/bethunebtj/p/9168274.html)
